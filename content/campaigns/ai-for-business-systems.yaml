@@ -1,0 +1,26 @@
+id: ai-for-business-systems
+name: AI for Business Systems
+description: "Claude Code set up as the operating system of a one-person business: your knowledge, skills and daily systems in one place."
+keyword: life
+items:
+  - { product: claude-code-starter, role: entry }
+  - { product: onboarding-call, role: bump }
+  - { product: productivity-coach, role: upsell }
+  - { product: clone-yourself, role: upsell }
+  - { product: website-operator, role: upsell }
+comment_to_dm:
+  enabled: true                              # toggled from /ops (Campaigns → expand → Comment → DM)
+  provider: sbos                              # sbos = chatkit comment_to_dm.py (Redis); zernio = per-post Zernio automations
+  keywords: [LIFE]
+  account_username: umair__kamil
+  follow_gate: true
+  opening_text: "Hey @{username}, thanks for commenting LIFE. Follow @umair__kamil, then tap the button and I'll send you the Claude Code setup I use."
+  button_title: "I'm following"
+  not_following_text: "Looks like you're not following yet. Follow @{account}, then tap the button again."
+  link_text: "Here's the Knowledge Work Coach I mentioned. It sets up Claude Code so you can build the business around the life you want 👇"
+  link_button_title: Get the Coach
+  public_replies: ["Check your DMs 📩", "Sent you a DM 🙏"]
+  # Zernio provider (legacy; used when provider: zernio)
+  account_id: 6ae057603a27b85fc024183f        # Zernio Instagram (umair__kamil)
+  template_automation_id: 6ae99916c591081598a7480d
+  click_tag: kwc-clicked

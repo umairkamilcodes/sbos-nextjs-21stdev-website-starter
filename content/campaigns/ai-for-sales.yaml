@@ -1,0 +1,17 @@
+id: ai-for-sales
+name: AI for Sales
+description: "An AI receptionist that answers your customers on WhatsApp, Instagram, Telegram and your website, books them in and keeps every conversation in one CRM."
+keyword: receptionist
+items:
+  - { product: ai-receptionist, role: entry }
+  - { product: onboarding-call, role: bump }
+  - { product: appointment-management, role: upsell }
+  - { product: availability-booking, role: upsell }
+  - { product: website-operator, role: upsell }
+comment_to_dm:
+  enabled: false                              # toggled from /ops (Campaigns → expand → Comment → DM)
+  account_id: 6ae057603a27b85fc024183f        # Zernio Instagram (umair__kamil)
+  template_automation_id: 6ae99916c591081598a7480d   # copy follow gate, audience, delays, replies from the LIFE automation
+  keywords: [RECEPTIONIST]
+  button_title: Get the receptionist
+  click_tag: receptionist-clicked

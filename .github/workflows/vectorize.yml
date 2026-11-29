@@ -1,0 +1,64 @@
+name: Sync content (SBOS)
+
+# On every content push: (1) syncs the products to SBOS (syncSiteContent), so each
+# product's post-purchase email is sent from your domain; (2) rebuilds the website agent's
+# knowledge: clears it (deleteMyKnowledge delete_all) and adds every newsletter and blog
+# again (addToMyKnowledge).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/blog/*.md"
+      - "content/newsletters/*.md"
+      - "content/products/*.md"
+      - "public/covers/**"
+      - "scripts/sync-content.mjs"
+      - ".github/workflows/vectorize.yml"
+      - "scripts/vectorize.mjs"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vectorize-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  vectorize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "20"
+
+      # Only the script's dependency, not the whole site: the script runs from /tmp/vec
+      # (so its imports resolve there) with the repo as the working directory.
+      # Only the scripts' dependencies, not the whole site: they run from /tmp/vec
+      # (so their imports resolve there) with the repo as the working directory.
+      - name: Install dependencies
+        run: |
+          mkdir -p /tmp/vec && cp scripts/vectorize.mjs scripts/sync-content.mjs /tmp/vec/
+          npm install --no-audit --no-fund --prefix /tmp/vec glob@^11.0.0 gray-matter@^4.0.3 remark@^15.0.1 remark-gfm@^4.0.1 remark-html@^16.0.1 juice@^12.2.3
+
+      - name: Sync products
+        env:
+          SYNCSITECONTENT_ENDPOINT_URL: ${{ secrets.SYNCSITECONTENT_ENDPOINT_URL }}
+          SECONDBRAINOS_API_KEY: ${{ secrets.SECONDBRAINOS_API_KEY }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: node /tmp/vec/sync-content.mjs
+
+      - name: Vectorize
+        env:
+          ADDTOMYKNOWLEDGE_ENDPOINT_URL: ${{ secrets.ADDTOMYKNOWLEDGE_ENDPOINT_URL }}
+          DELETEMYKNOWLEDGE_ENDPOINT_URL: ${{ secrets.DELETEMYKNOWLEDGE_ENDPOINT_URL }}
+          LISTUSERPRODUCTS_ENDPOINT_URL: ${{ secrets.LISTUSERPRODUCTS_ENDPOINT_URL }}
+          GETUSERCOMPANYDETAILS_ENDPOINT_URL: ${{ secrets.GETUSERCOMPANYDETAILS_ENDPOINT_URL }}
+          SECONDBRAINOS_API_KEY: ${{ secrets.SECONDBRAINOS_API_KEY }}
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: node /tmp/vec/vectorize.mjs
