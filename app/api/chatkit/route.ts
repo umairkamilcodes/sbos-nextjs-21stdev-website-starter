@@ -20,6 +20,13 @@ async function forwardToBackend(request: NextRequest) {
     'Content-Type': request.headers.get('Content-Type') || 'application/json',
     'Authorization': `Bearer ${apiKey}`,
   };
+  // The visitor's anonymous id: the backend scopes threads by it, so a visitor
+  // only ever sees and continues their own threads.
+  const visitor = request.headers.get('X-SBOS-Visitor');
+  if (visitor) headers['X-SBOS-Visitor'] = visitor;
+  // The visitor's CRM contact, when known: the chat is copied onto that contact.
+  const cid = request.headers.get('X-SBOS-CID');
+  if (cid && /^\d+-\d+$/.test(cid)) headers['X-SBOS-CID'] = cid;
 
   const response = await fetch(backendUrl, {
     method: 'POST',

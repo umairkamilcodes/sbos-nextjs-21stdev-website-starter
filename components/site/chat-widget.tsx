@@ -6,6 +6,7 @@ import { ChatKit, useChatKit } from "@openai/chatkit-react";
 import { useTheme } from "next-themes";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { CHATKIT_DOMAIN_KEY } from "@/lib/chatkit-domain";
+import { chatkitThreadOptions, chatkitVisitorHeaders } from "@/lib/chatkit-visitor";
 
 // Floating chat bubble with your website agent (ChatKit through /api/chatkit). Appears
 // once the visitor scrolls. Hidden on /chat and the sales pages (no distraction from the
@@ -28,6 +29,7 @@ const TUCK_KEY = "sbos_chat_tucked";
 function ChatWindow() {
   const { resolvedTheme } = useTheme();
   const proxyUrl = "/api/chatkit";
+  const [threadOptions] = useState(() => chatkitThreadOptions("widget"));
   const { control } = useChatKit({
     api: {
       url: proxyUrl,
@@ -36,7 +38,9 @@ function ChatWindow() {
       async fetch(url, init) {
         const u = url instanceof Request ? url.url : url.toString();
         if (u.includes("storage.googleapis.com")) return fetch(url, init);
-        return fetch(proxyUrl, { ...init, headers: new Headers(init?.headers) });
+        const headers = new Headers(init?.headers);
+        for (const [k, v] of Object.entries(chatkitVisitorHeaders())) headers.set(k, v);
+        return fetch(proxyUrl, { ...init, headers });
       },
     },
     theme: {
@@ -45,6 +49,9 @@ function ChatWindow() {
       radius: "round",
       density: "compact",
     },
+    // No history panel; the visitor's own chat reopens for 30 days after their last message.
+    history: { enabled: false },
+    ...threadOptions,
     startScreen: {
       greeting: "Ask me anything",
       prompts: [

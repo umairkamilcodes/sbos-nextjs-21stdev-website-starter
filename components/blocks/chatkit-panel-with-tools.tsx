@@ -6,6 +6,7 @@ import { useTheme } from 'next-themes';
 import { Employee, fallbackEmployeeData } from '@/data/employee-data';
 import { EmailCaptureForm } from '@/components/ui/email-capture-form';
 import { CHATKIT_DOMAIN_KEY } from '@/lib/chatkit-domain';
+import { chatkitThreadOptions, chatkitVisitorHeaders } from '@/lib/chatkit-visitor';
 
 interface ChatKitPanelWithToolsProps {
   employees?: Employee[];
@@ -125,6 +126,7 @@ function ChatKitInner({
     [employees, onHighlightMember, onNavigateCarousel]
   );
 
+  const [threadOptions] = useState(() => chatkitThreadOptions("panel-with-tools"));
   const { control } = useChatKit({
     api: {
       // URL required by SDK, but we use custom fetch
@@ -140,10 +142,14 @@ function ChatKitInner({
           return fetch(url, init);
         }
         const headers = new Headers(init?.headers);
+        for (const [k, v] of Object.entries(chatkitVisitorHeaders())) headers.set(k, v);
         // All other requests (ChatKit protocol) go through the proxy
         return fetch(proxyUrl, { ...init, headers });
       },
     },
+    // No history panel; the visitor's own chat reopens for 30 days after their last message.
+    history: { enabled: false },
+    ...threadOptions,
     theme: {
       colorScheme: colorScheme,
       radius: 'round',

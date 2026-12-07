@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react';
 import { ChatKit, useChatKit } from '@openai/chatkit-react';
 import { useTheme } from 'next-themes';
 import { CHATKIT_DOMAIN_KEY } from '@/lib/chatkit-domain';
+import { chatkitThreadOptions, chatkitVisitorHeaders } from '@/lib/chatkit-visitor';
 
 interface ChatKitPanelProps {
   className?: string;
@@ -31,6 +32,7 @@ export function ChatKitPanel({
   // Use local API proxy route (credentials are server-side)
   const proxyUrl = '/api/chatkit';
 
+  const [threadOptions] = useState(() => chatkitThreadOptions("panel"));
   const { control } = useChatKit({
     api: {
       // URL required by SDK, but we use custom fetch
@@ -46,6 +48,7 @@ export function ChatKitPanel({
           return fetch(url, init);
         }
         const headers = new Headers(init?.headers);
+        for (const [k, v] of Object.entries(chatkitVisitorHeaders())) headers.set(k, v);
         // All other requests (ChatKit protocol) go through the proxy
         return fetch(proxyUrl, { ...init, headers });
       },
@@ -64,6 +67,9 @@ export function ChatKitPanel({
           : { hue: 222, tint: 4, shade: 3 },
       },
     },
+    // No history panel; the visitor's own chat reopens for 30 days after their last message.
+    history: { enabled: false },
+    ...threadOptions,
     startScreen: {
       greeting: greeting ?? 'How can I help you today?',
       ...(starterPrompts?.length ? { prompts: starterPrompts } : {}),

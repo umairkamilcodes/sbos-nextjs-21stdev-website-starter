@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Script from "next/script";
 import type { OpenAIChatKit } from "@openai/chatkit";
 import { CHATKIT_DOMAIN_KEY } from "@/lib/chatkit-domain";
+import { chatkitVisitorHeaders, getSavedChatkitThread, persistChatkitThread } from "@/lib/chatkit-visitor";
 
 // Chat goes through the repo's /api/chatkit proxy — credentials stay
 // server-side (SECONDBRAINOS_API_KEY in env), same as the main chat panel.
@@ -28,8 +29,11 @@ export default function ChatKitCalendarDemo({
     let cancelled = false;
     const greeting = `Ask me anything about deploying an AI Receptionist for ${crmDisplay}.`;
     // Route everything to the proxy, which injects the server-side API key.
-    const chatkitFetch: typeof fetch = (input, init = {}) =>
-      fetch(CHATKIT_API_URL, init);
+    const chatkitFetch: typeof fetch = (input, init = {}) => {
+      const headers = new Headers(init.headers);
+      for (const [k, v] of Object.entries(chatkitVisitorHeaders())) headers.set(k, v);
+      return fetch(CHATKIT_API_URL, { ...init, headers });
+    };
 
     const tryInit = () => {
       if (cancelled) return;
@@ -39,6 +43,7 @@ export default function ChatKitCalendarDemo({
         return;
       }
       el.setOptions({
+        initialThread: getSavedChatkitThread("calendar-demo"),
         api: {
           url: CHATKIT_API_URL,
           domainKey: CHATKIT_DOMAIN_KEY,
@@ -75,10 +80,13 @@ export default function ChatKitCalendarDemo({
         header: { enabled: false },
         history: { enabled: false },
       });
+      cleanupThread = persistChatkitThread(el, "calendar-demo");
     };
+    let cleanupThread: (() => void) | undefined;
     tryInit();
     return () => {
       cancelled = true;
+      cleanupThread?.();
     };
   }, [crmDisplay]);
 
