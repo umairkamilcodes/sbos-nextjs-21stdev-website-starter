@@ -3,7 +3,7 @@ import { CURRENCY, getStripe, isEmail, resolveProducts } from "@/lib/stripe";
 
 export const dynamic = "force-dynamic";
 
-const ATTRIBUTION_KEYS = ["campaign_id", "sbos_cid", "sbos_post", "first_referrer", "last_referrer", "utm_source", "utm_medium", "utm_campaign", "fbclid", "fbclid_ts", "gclid", "gclid_ts", "gbraid", "gbraid_ts", "wbraid", "wbraid_ts"];
+const ATTRIBUTION_KEYS = ["campaign_id", "sbos_cid", "sbos_post", "first_referrer", "last_referrer", "utm_source", "utm_medium", "utm_campaign", "fbclid", "fbclid_ts", "gclid", "gclid_ts", "gbraid", "gbraid_ts", "wbraid", "wbraid_ts", "ttclid", "ttclid_ts"];
 
 /** Only known keys, as short strings: Stripe metadata values cap at 500 chars. */
 function attributionMetadata(input: unknown): Record<string, string> {

@@ -31,7 +31,7 @@ This policy describes only how {{site_domain}} handles data. It makes no stateme
 | Order details (product, price, payment status, Stripe payment id) | You buy | You and Stripe |
 | Messages and conversation history | You use the website chat, or message us on Instagram, WhatsApp or Telegram, or comment on one of our Instagram posts | You and the messaging platform |
 | Usage data (pages viewed, referrer, device type, browser, country, campaign tags) | You browse | Your browser |
-| Advertising identifiers (Meta `fbclid` / `_fbc` / `_fbp`, Google `gclid` / `gbraid` / `wbraid` and related cookies) | You arrive from an ad and accept advertising cookies | Your browser |
+| Advertising identifiers (Meta `fbclid` / `_fbc` / `_fbp`, Google `gclid` / `gbraid` / `wbraid`, TikTok `ttclid` / `_ttp` and related cookies) | You arrive from an ad and accept advertising cookies | Your browser |
 | Email engagement (delivered, bounced, unsubscribed, marked as spam) | We email you | Postmark |
 | Security signals (reCAPTCHA score, bot score) | You submit a form or load a page | Google reCAPTCHA, Stape |
 

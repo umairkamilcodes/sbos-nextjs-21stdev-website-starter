@@ -15,7 +15,7 @@ const STORED: Record<string, string> = {
 };
 
 // Ad click ids, stored as sbos_<id> plus sbos_<id>_ts (first seen).
-const CLICK_ID_KEYS = ["fbclid", "gclid", "gbraid", "wbraid"] as const;
+const CLICK_ID_KEYS = ["fbclid", "gclid", "gbraid", "wbraid", "ttclid"] as const;
 
 export function readAttribution(): Record<string, string> {
   if (typeof window === "undefined") return {};

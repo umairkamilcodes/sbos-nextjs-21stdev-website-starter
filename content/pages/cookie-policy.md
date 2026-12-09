@@ -41,9 +41,11 @@ Our website analytics (self-hosted Umami) are **cookieless** and run without con
 |---|---|---|---|---|
 | `_fbp` | Cookie | Meta | Identifies your browser for Meta ads measurement. On Safari 16.4+ it may be refreshed from our server (Stape Cookie Keeper) so it is not cut to 7 days | 90 days |
 | `_fbc` | Cookie | Meta, or {{site_domain}} from the landing `fbclid` | Records the Meta ad you clicked | 90 days |
-| `sbos_fbclid`, `sbos_gclid`, `sbos_gbraid`, `sbos_wbraid` and their `_ts` timestamps | localStorage | {{site_domain}} | Keeps the ad click id from your landing page so a later purchase can be credited to that ad | Until replaced by a newer click or cleared |
+| `sbos_fbclid`, `sbos_gclid`, `sbos_gbraid`, `sbos_wbraid`, `sbos_ttclid` and their `_ts` timestamps | localStorage | {{site_domain}} | Keeps the ad click id from your landing page so a later purchase can be credited to that ad | Until replaced by a newer click or cleared |
 | `_gcl_au` | Cookie | Google Ads | Identifies your browser for Google ads measurement | 90 days |
 | `_gcl_aw`, `_gcl_gb` | Cookie | Google Ads | Records the Google ad you clicked | 90 days |
+| `_ttp` | Cookie | TikTok | Identifies your browser for TikTok ads measurement | 13 months |
+| `ttclid` | Cookie | TikTok, set from our server | Records the TikTok ad you clicked | 90 days |
 | `FPGCLAW` | Cookie | Google, set by our server container | Server-set copy of the Google ad click id | 90 days |
 | Stape cookies (e.g. `_sbp`) | Cookie | Stape, on `secondbrainos.{{site_domain}}` | Supports server-side tagging and keeps ad cookies from being cut short by browser limits | Up to 1 year |
 
