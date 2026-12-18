@@ -201,4 +201,4 @@ For camp two, that means your edge is no longer the build. It's who you build fo
 
 1. Pick the delivery level you'll sell first: do it yourself, done with you, or done for you.
 
-P.S. This is Chapter 05 of **Speak it, Sell it**, my 14 step guide to building a One Person Business with Claude Code. The full ebook comes with the Ads & Analytics Agent when you add it at the [One Person Business Kit checkout](https://umairkamil.com/checkout?product=one-person-business-kit).
+P.S. This is Chapter 05 of **Speak it, Sell it**, my 14 step guide to building a One Person Business with Claude Code. The full ebook comes with the Ads & Analytics Agent when you add it at checkout with the [One Person Business Kit](https://umairkamil.com/one-person-business).

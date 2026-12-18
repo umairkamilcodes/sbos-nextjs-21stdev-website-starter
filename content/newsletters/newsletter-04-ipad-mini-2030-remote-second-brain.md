@@ -113,4 +113,4 @@ keep working on the draft while I'm away from the Mac
 
 P.S. Warning: it's addictive to use an iPad mini to SSH into my Mac at 3 am when I get my best ideas. Which is why I leave it in the bag pack (mostly!).
 
-P.P.S. This is Chapter 14, the last one of **Speak it, Sell it**, my 14 step guide to building a One Person Business with Claude Code. The full ebook comes with the Ads & Analytics Agent when you add it at the [One Person Business Kit checkout](https://umairkamil.com/checkout?product=one-person-business-kit). And when you want your Mac to work while you're away from it, the [Productivity Coach](https://umairkamil.com/agents/recXj0NeMnIQ3BL2V) is the next step.
+P.P.S. This is Chapter 14, the last one of **Speak it, Sell it**, my 14 step guide to building a One Person Business with Claude Code. The full ebook comes with the Ads & Analytics Agent when you add it at checkout with the [One Person Business Kit](https://umairkamil.com/one-person-business). And when you want your Mac to work while you're away from it, the [Productivity Coach](https://umairkamil.com/agents/recXj0NeMnIQ3BL2V) is the next step.

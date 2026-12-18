@@ -118,11 +118,11 @@ Every large change it makes lands as a task or update on your Second Brain OS da
 
 ### You don't have to wait for the tracking call to start
 
-The Ads & Analytics Agent is the order bump on the [One Person Business Kit checkout](https://umairkamil.com/checkout?product=one-person-business-kit). Tick the box and it comes with your Kit for $98 more: the agent that reads your analytics and your CRM and runs your ads from the same terminal, plus the full **Speak it, Sell it** ebook, all 14 chapters, so you have the whole path from your first offer to your first ad in one place.
+The Ads & Analytics Agent is the order bump on the [One Person Business Kit checkout](https://umairkamil.com/one-person-business). Tick the box and it comes with your Kit for $98 more: the agent that reads your analytics and your CRM and runs your ads from the same terminal, plus the full **Speak it, Sell it** ebook, all 14 chapters, so you have the whole path from your first offer to your first ad in one place.
 
 The Kit gives you the website, the checkout and the AI Receptionist. The bump gives you the employee that tells you which ad paid for them.
 
-[Get the One Person Business Kit with the Ads & Analytics Agent →](https://umairkamil.com/checkout?product=one-person-business-kit)
+[Get the One Person Business Kit with the Ads & Analytics Agent →](https://umairkamil.com/one-person-business)
 
 ### Do this next
 
@@ -135,4 +135,4 @@ Then try this in Claude Code:
 which campaign made money this week? pause anything that costs too much per checkout
 ```
 
-P.S. This is Chapter 12 of **Speak it, Sell it**, my 14 step guide to building a One Person Business with Claude Code. The full ebook comes with the Ads & Analytics Agent when you add it at the [One Person Business Kit checkout](https://umairkamil.com/checkout?product=one-person-business-kit).
+P.S. This is Chapter 12 of **Speak it, Sell it**, my 14 step guide to building a One Person Business with Claude Code. The full ebook comes with the Ads & Analytics Agent when you add it at checkout with the [One Person Business Kit](https://umairkamil.com/one-person-business).

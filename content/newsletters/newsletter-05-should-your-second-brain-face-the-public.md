@@ -86,4 +86,4 @@ Then try this in Claude Code:
 what would my receptionist say to my three most common customer questions?
 ```
 
-P.S. This is Chapter 09 of **Speak it, Sell it**, my 14 step guide to building a One Person Business with Claude Code. The full ebook comes with the Ads & Analytics Agent when you add it at the [One Person Business Kit checkout](https://umairkamil.com/checkout?product=one-person-business-kit). The AI Receptionist itself comes with the One Person Business Kit.
+P.S. This is Chapter 09 of **Speak it, Sell it**, my 14 step guide to building a One Person Business with Claude Code. The full ebook comes with the Ads & Analytics Agent when you add it at checkout with the [One Person Business Kit](https://umairkamil.com/one-person-business). The AI Receptionist itself comes with the One Person Business Kit.

@@ -57,4 +57,4 @@ Then try this in Claude Code:
 add my about page and my three best posts to my receptionist's knowledge
 ```
 
-P.S. This is Chapter 10 of **Speak it, Sell it**, my 14 step guide to building a One Person Business with Claude Code. The full ebook comes with the Ads & Analytics Agent when you add it at the [One Person Business Kit checkout](https://umairkamil.com/checkout?product=one-person-business-kit). Clone Yourself and the SBOS Website Operator both come with the One Person Business Kit.
+P.S. This is Chapter 10 of **Speak it, Sell it**, my 14 step guide to building a One Person Business with Claude Code. The full ebook comes with the Ads & Analytics Agent when you add it at checkout with the [One Person Business Kit](https://umairkamil.com/one-person-business). Clone Yourself and the SBOS Website Operator both come with the One Person Business Kit.

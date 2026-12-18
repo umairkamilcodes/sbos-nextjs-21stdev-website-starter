@@ -91,4 +91,4 @@ Then try this in Claude Code:
 check today's tasks against the patterns from my last recap
 ```
 
-P.S. This is Chapter 13 of **Speak it, Sell it**, my 14 step guide to building a One Person Business with Claude Code. The full ebook comes with the Ads & Analytics Agent when you add it at the [One Person Business Kit checkout](https://umairkamil.com/checkout?product=one-person-business-kit). And when you're ready to plan, pick and prioritise on one timeline, the [Productivity Coach](https://umairkamil.com/agents/recXj0NeMnIQ3BL2V) is the next step.
+P.S. This is Chapter 13 of **Speak it, Sell it**, my 14 step guide to building a One Person Business with Claude Code. The full ebook comes with the Ads & Analytics Agent when you add it at checkout with the [One Person Business Kit](https://umairkamil.com/one-person-business). And when you're ready to plan, pick and prioritise on one timeline, the [Productivity Coach](https://umairkamil.com/agents/recXj0NeMnIQ3BL2V) is the next step.

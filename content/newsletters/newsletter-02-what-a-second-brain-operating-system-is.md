@@ -226,4 +226,4 @@ turn proposal.md into a client-ready PDF and tell me which command you used
 
 P.S. The [Knowledge Work Coach](https://umairkamil.com/claude-code) sets up all four for you, hooks, git, memory and QMD, in the first hour after you buy it. $36 once, no monthly bill.
 
-P.P.S. This is Chapter 07 of **Speak it, Sell it**, my 14 step guide to building a One Person Business with Claude Code. The full ebook comes with the Ads & Analytics Agent when you add it at the [One Person Business Kit checkout](https://umairkamil.com/checkout?product=one-person-business-kit).
+P.P.S. This is Chapter 07 of **Speak it, Sell it**, my 14 step guide to building a One Person Business with Claude Code. The full ebook comes with the Ads & Analytics Agent when you add it at checkout with the [One Person Business Kit](https://umairkamil.com/one-person-business).

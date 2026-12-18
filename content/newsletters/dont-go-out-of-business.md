@@ -57,4 +57,4 @@ read my notes and newsletters: what do I sell that a model can't?
 
 P.S. For F\*\*\*’s sake, stop using AI on thinking high. Lower is better. The less it thinks, the less it gets confused about what to do. And the less you ‘burn’ in terms of tokens and environmental footprint.
 
-P.P.S. This is Chapter 01 of **Speak it, Sell it**, my 14 step guide to building a One Person Business with Claude Code. The full ebook comes with the Ads & Analytics Agent when you add it at the [One Person Business Kit checkout](https://umairkamil.com/checkout?product=one-person-business-kit).
+P.P.S. This is Chapter 01 of **Speak it, Sell it**, my 14 step guide to building a One Person Business with Claude Code. The full ebook comes with the Ads & Analytics Agent when you add it at checkout with the [One Person Business Kit](https://umairkamil.com/one-person-business).
