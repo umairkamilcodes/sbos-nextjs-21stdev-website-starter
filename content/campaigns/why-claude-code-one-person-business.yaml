@@ -1,0 +1,7 @@
+id: why-claude-code-one-person-business
+name: Why Claude Code and How to Build a One Person Business
+description: "Why Claude Code in the terminal is where a one person business now runs, and how to build one with a Second Brain Operating System: the knowledge, the public agent, the website, the ads and the daily systems."
+items:
+  - { product: website-operator, role: entry }
+  - { product: claude-code-starter, role: upsell }
+  - { product: productivity-coach, role: upsell }
