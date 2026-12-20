@@ -58,7 +58,7 @@ So every confirmed appointment is logged on the customer's CRM contact, next to 
 
 This works even when the booking did not come through chat at all: someone who books straight from your Calendly page still lands on a contact record.
 
-The receptionist can also hand the customer a confirmation link after booking. Opening it and pressing Confirm records an explicit "yes, that's right" on the contact, which is a stronger signal than a booking alone; [the trackable links post](/trackable-links-know-when-they-click) covers how that works.
+The receptionist can also hand the customer a confirmation link after booking. Opening it and pressing Confirm records an explicit "yes, that's right" on the contact, which is a stronger signal than a booking alone; [the trackable links post](/modern-website-receptionist-checkout-analytics) covers how that works.
 
 The point? By confirming the appointment, the lead's score increases. And you know they have strong intent.
 

@@ -36,7 +36,7 @@ Training looks like this. You open Claude Code and describe your business the wa
 
 The agent turns that into configuration.
 
-The system prompt gets written. The right tools get attached. There is no cloud knowledge base yet at this stage, and the system prompt is good enough to start with; [the knowledge post](/knowledge-base-from-your-content) adds the knowledge later.
+The system prompt gets written. The right tools get attached. There is no cloud knowledge base yet at this stage, and the system prompt is good enough to start with; [the knowledge post](/what-does-your-website-agent-answer-from) adds the knowledge later.
 
 You review what it did in plain English, not in a settings maze.
 
@@ -72,7 +72,7 @@ One trainer, many jobs.
 
 ## The website is a different employee
 
-The trainer looks after the receptionist. The site you are reading is looked after by the [Website Operator](/own-this-website), later in the series. One employee per job.
+The trainer looks after the receptionist. The site you are reading is looked after by the [Website Operator](/modern-website-receptionist-checkout-analytics), later in the series. One employee per job.
 
 You do the thinking and the describing. The Second Brain OS Website Operator agent builds, configures & updates your website in real time.
 

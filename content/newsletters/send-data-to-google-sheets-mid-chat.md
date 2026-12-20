@@ -69,7 +69,7 @@ But the webhook does not care what is behind the URL. The same mechanism reaches
 - an automation platform
 - another database
 
-Later in this series, the [emails post](/transactional-and-marketing-emails) turns this exact sheet into a transactional email trigger, which is where mid-chat data capture starts quietly paying for itself. By the way, transactional emails are often called 'if this, then that emails'. If someone submits the lead form for eBook A, send them eBook A.  
+Later in this series, the [emails post](/modern-website-receptionist-checkout-analytics) turns this exact sheet into a transactional email trigger, which is where mid-chat data capture starts quietly paying for itself. By the way, transactional emails are often called 'if this, then that emails'. If someone submits the lead form for eBook A, send them eBook A.  
 
 The customer talks. The receptionist listens. The sheet fills.
 

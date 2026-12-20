@@ -21,7 +21,7 @@ This post is about the suite that answers that question. It is the same records-
 
 ## Structured data, one more time
 
-Recall the split from the [knowledge post](/knowledge-base-from-your-content): unstructured data is the explaining stuff, structured data is the exact stuff you *list*. The two are handled differently because they fail differently.
+Recall the split from the [knowledge post](/what-does-your-website-agent-answer-from): unstructured data is the explaining stuff, structured data is the exact stuff you *list*. The two are handled differently because they fail differently.
 
 A bio that is slightly loose is fine.
 
@@ -107,4 +107,4 @@ If your business is at the size where this post is the one that mattered, you ar
 
 A note on prices: every price in this series is the price inside its funnel, where each purchase unlocks the next. Bought on its own, outside the funnel, the same product can cost up to 30% more.
 
-Next up: [how agencies and solopreneurs sell all of this](/agency-cohort), and the four-week cohort that starts on 1 October.
+Next up: [how agencies and solopreneurs sell all of this](https://umairkamil.com/claude-code-custom-implementation), and the four-week cohort that starts on 1 October.

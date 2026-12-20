@@ -15,9 +15,9 @@ Not because updating a website is hard, but because updating one usually means e
 
 So the site quietly falls behind the business, and you and I have both browsed sites where the real price was "call to confirm".
 
-The [knowledge post](/knowledge-base-from-your-content) split your business's knowledge into the explaining stuff and the exact stuff.
+The [knowledge post](/what-does-your-website-agent-answer-from) split your business's knowledge into the explaining stuff and the exact stuff.
 
-This post is about the records. Structured data is one of the [Second Brain OS Website Operator](/own-this-website)'s jobs: it holds your products and services in one catalogue, your company details in another record and your team in a third.
+This post is about the records. Structured data is one of the [Second Brain OS Website Operator](/modern-website-receptionist-checkout-analytics)'s jobs: it holds your products and services in one catalogue, your company details in another record and your team in a third.
 
 It is trained to put the exact thing in the place it belongs. The outcome is the one every service business dreams of but very few have. 
 
@@ -82,7 +82,7 @@ Two endpoints again. `updateUserCompanyDetails` writes the record, `getUserCompa
 
 Here is why it earns its own record rather than a line in a system prompt. Those details appear everywhere and nowhere in particular: in the footer, in the booking confirmation, in the receipt, in the proposal, in the newsletter's legal line. Type them in five places and one of them will still carry the old phone number two years from now.
 
-So the Operator reads them from the record when it writes for you. The [emails post](/transactional-and-marketing-emails) covered the "thanks for booking" and "thanks for paying" messages the events trigger; the Operator fills the signature, the address and the payment details in those from `getUserCompanyDetails`, and the same for proposals and any document it drafts. Move office once, update the record once, and every email sent after that carries the new address.
+So the Operator reads them from the record when it writes for you. The [emails post](/modern-website-receptionist-checkout-analytics) covered the "thanks for booking" and "thanks for paying" messages the events trigger; the Operator fills the signature, the address and the payment details in those from `getUserCompanyDetails`, and the same for proposals and any document it drafts. Move office once, update the record once, and every email sent after that carries the new address.
 
 And the read endpoint can be attached to your AI receptionist as a tool. "Where are you based?", "What is your number?", "Can I pay by bank transfer?" get answered from the record, on every channel, and stay right when the record changes.
 
@@ -100,7 +100,7 @@ Why a record for one person? Because the day there are two of you, nothing has t
 
 There is a reason this matters more here than on a subscription platform.
 
-The website code is free and open source, and the [$397 SBOS Website Operator](/own-this-website) that brings it to life is one-time. A one-time purchase has to stay current for years without a retainer, or it was not really a purchase.
+The website code is free and open source, and the [$397 SBOS Website Operator](/modern-website-receptionist-checkout-analytics) that brings it to life is one-time. A one-time purchase has to stay current for years without a retainer, or it was not really a purchase.
 
 The way you get that is exactly this separation: the code is stable and yours; the knowledge, the catalogue, the company record and the team record move freely on top of it, at the speed of your business.
 
@@ -108,4 +108,4 @@ The exact stuff through records, the explaining stuff through the knowledge base
 
 A note on prices: every price in this series is the price inside its funnel, where each purchase unlocks the next. Bought on its own, outside the funnel, the same product can cost up to 30% more.
 
-Next up: [the analytics deep dive](/every-event-lands-on-the-contact), where consent, sessions and the CRM meet.
+Next up: [the analytics deep dive](/modern-website-receptionist-checkout-analytics), where consent, sessions and the CRM meet.

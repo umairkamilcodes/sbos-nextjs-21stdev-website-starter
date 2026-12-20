@@ -73,4 +73,4 @@ The receptionist now answers, captures, books and rebooks. The next purchase in 
 
 A note on prices: every price in this series is the price inside its funnel, where each purchase unlocks the next. Bought on its own, outside the funnel, the same product can cost up to 30% more.
 
-Next up: [turning your website into your receptionist's brain](/knowledge-base-from-your-content), and the two ways to buy it.
+Next up: [turning your website into your receptionist's brain](/what-does-your-website-agent-answer-from), and the two ways to buy it.

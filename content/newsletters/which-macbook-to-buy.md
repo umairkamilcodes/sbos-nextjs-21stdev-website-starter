@@ -83,4 +83,4 @@ That combination is the whole point of the next post.
 
 A note on prices: every price in this series is the price inside its funnel, where each purchase unlocks the next. Bought on its own, outside the funnel, the same product can cost up to 30% more.
 
-Next up: [running Claude Code from an iPad Mini](/run-claude-code-from-an-ipad-mini), and the two mistakes every tutorial makes.
+Next up: [running Claude Code from an iPad Mini](/ipad-mini-2030-remote-second-brain), and the two mistakes every tutorial makes.
