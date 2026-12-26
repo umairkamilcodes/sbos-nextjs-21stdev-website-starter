@@ -44,9 +44,28 @@ export function getSbosCid(): string | null {
   }
 }
 
-/** Both visitor headers for a ChatKit request. */
+/**
+ * The page the visitor is on, sent with every request (the chat stays open while they
+ * move between pages) so the agent knows what "this" means. Only SBOS parameters are
+ * kept: others can hold emails or tokens. The backend checks the domain.
+ */
+export const CHATKIT_PAGE_HEADER = "X-SBOS-Page";
+const PAGE_PARAMS = new Set(["track_click", "campaign_id", "product_id", "campaign", "product"]);
+
+export function getChatkitPageUrl(): string {
+  const { origin, pathname, search } = window.location;
+  const kept = new URLSearchParams(
+    [...new URLSearchParams(search)].filter(([k]) => PAGE_PARAMS.has(k) || k.startsWith("sbos_")),
+  ).toString();
+  return origin + pathname + (kept ? `?${kept}` : "");
+}
+
+/** The visitor and page headers for a ChatKit request. */
 export function chatkitVisitorHeaders(): Record<string, string> {
-  const out: Record<string, string> = { [CHATKIT_VISITOR_HEADER]: getChatkitVisitorId() };
+  const out: Record<string, string> = {
+    [CHATKIT_VISITOR_HEADER]: getChatkitVisitorId(),
+    [CHATKIT_PAGE_HEADER]: getChatkitPageUrl(),
+  };
   const cid = getSbosCid();
   if (cid) out[CHATKIT_CID_HEADER] = cid;
   return out;

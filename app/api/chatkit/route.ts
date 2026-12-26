@@ -27,6 +27,9 @@ async function forwardToBackend(request: NextRequest) {
   // The visitor's CRM contact, when known: the chat is copied onto that contact.
   const cid = request.headers.get('X-SBOS-CID');
   if (cid && /^\d+-\d+$/.test(cid)) headers['X-SBOS-CID'] = cid;
+  // The page the visitor is on, so the agent knows what "this" means.
+  const page = request.headers.get('X-SBOS-Page');
+  if (page && page.length <= 1000) headers['X-SBOS-Page'] = page;
 
   const response = await fetch(backendUrl, {
     method: 'POST',
