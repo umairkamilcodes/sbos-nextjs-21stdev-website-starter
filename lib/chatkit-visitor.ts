@@ -45,6 +45,25 @@ export function getSbosCid(): string | null {
 }
 
 /**
+ * The signature that came with that `sbos_cid` (`sbos_sig`, from an email or chat link, or
+ * handed back after a lead form): it proves SBOS gave this browser the id. umami-handler.js
+ * stores it as "<sbos_cid>:<sbos_sig>". Sent next to the id; the backend checks it.
+ */
+export const CHATKIT_SIG_HEADER = "X-SBOS-Sig";
+
+export function getSbosSig(cid: string): string | null {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const fromUrl = params.get("sbos_cid") === cid ? params.get("sbos_sig") : null;
+    const [storedCid, storedSig] = (localStorage.getItem("sbos_sig") || "").split(":");
+    const sig = fromUrl || (storedCid === cid ? storedSig : null);
+    return sig && /^[A-Za-z0-9_-]{22}$/.test(sig) ? sig : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * The page the visitor is on, sent with every request (the chat stays open while they
  * move between pages) so the agent knows what "this" means. Only SBOS parameters are
  * kept: others can hold emails or tokens. The backend checks the domain.
@@ -68,6 +87,8 @@ export function chatkitVisitorHeaders(): Record<string, string> {
   };
   const cid = getSbosCid();
   if (cid) out[CHATKIT_CID_HEADER] = cid;
+  const sig = cid ? getSbosSig(cid) : null;
+  if (sig) out[CHATKIT_SIG_HEADER] = sig;
   return out;
 }
 

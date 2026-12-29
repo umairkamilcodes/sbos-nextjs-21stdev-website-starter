@@ -27,6 +27,9 @@ async function forwardToBackend(request: NextRequest) {
   // The visitor's CRM contact, when known: the chat is copied onto that contact.
   const cid = request.headers.get('X-SBOS-CID');
   if (cid && /^\d+-\d+$/.test(cid)) headers['X-SBOS-CID'] = cid;
+  // The signature that proves SBOS handed this browser that contact id.
+  const sig = request.headers.get('X-SBOS-Sig');
+  if (sig && /^[A-Za-z0-9_-]{22}$/.test(sig)) headers['X-SBOS-Sig'] = sig;
   // The page the visitor is on, so the agent knows what "this" means.
   const page = request.headers.get('X-SBOS-Page');
   if (page && page.length <= 1000) headers['X-SBOS-Page'] = page;
