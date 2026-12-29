@@ -105,7 +105,7 @@ We use these service providers. Each processes data only to provide its service 
 |---|---|
 | Vercel | Website hosting |
 | Cloudflare | CDN for the tracking script and security |
-| Google Cloud (Firestore, Cloud Tasks, Cloud Functions) | Activity and commerce event storage, scheduled emails, back-end functions |
+| Google Cloud (Firestore, Cloud Tasks, Cloud Functions) | Consent records, usage logs, scheduled messages, back-end functions |
 | Upstash | Redis cache |
 | Second Brain OS infrastructure | Self-hosted Umami analytics, self-hosted Chatwoot CRM, agent runtime |
 | Airtable | Platform records for Second Brain OS accounts |
@@ -132,7 +132,6 @@ Our providers process data in several countries, including the United States and
 |---|---|
 | CRM contact and conversation history | Kept indefinitely, until you ask us to delete it |
 | Order and payment records | Kept indefinitely (at least as long as the law requires) |
-| Activity events (Firestore) | 3 years |
 | Ad click ids in the Stape store | 90 days |
 | Email suppression list | Kept indefinitely, so we never email an unsubscribed address again |
 | Umami analytics | Kept while the site runs; it holds no personal data, only pseudonymous visit records |
