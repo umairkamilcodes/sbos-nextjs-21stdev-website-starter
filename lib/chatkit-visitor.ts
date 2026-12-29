@@ -35,9 +35,14 @@ export const CHATKIT_CID_HEADER = "X-SBOS-CID";
 
 export function getSbosCid(): string | null {
   try {
-    const cid =
-      new URLSearchParams(window.location.search).get("sbos_cid") ||
-      localStorage.getItem("sbos_cid");
+    const params = new URLSearchParams(window.location.search);
+    const fromUrl = params.get("sbos_cid");
+    const stored = localStorage.getItem("sbos_cid");
+    const [signedCid, storedSig] = (localStorage.getItem("sbos_sig") || "").split(":");
+    // The URL's id wins, unless it is unsigned and the stored one is signed: the backend
+    // ignores an id that arrives without its signature.
+    const keepStored = fromUrl && !params.get("sbos_sig") && stored && stored !== fromUrl && signedCid === stored && storedSig;
+    const cid = keepStored ? stored : fromUrl || stored;
     return cid && /^\d+-\d+$/.test(cid) ? cid : null;
   } catch {
     return null;

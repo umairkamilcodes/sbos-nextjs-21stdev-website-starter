@@ -80,20 +80,24 @@ export function buildCalendlyUrl(baseUrl: string): string {
   // The visitor's SBOS contact (sbos_cid, saved by the tracking script when they
   // arrived from a link your agent sent): Calendly returns UTM values in its webhook,
   // so the booking lands on the same CRM contact as the chat.
-  const cid = savedSbosCid();
-  if (cid) {
-    finalUrl += `&utm_source=sbos_site&utm_content=${encodeURIComponent(cid)}`;
+  // The id travels with its signature ("<sbos_cid>.<sbos_sig>"): anyone can put a contact
+  // id on a Calendly link, so SBOS uses it only when the signature is valid.
+  const signed = savedSignedSbosCid();
+  if (signed) {
+    finalUrl += `&utm_source=sbos_site&utm_content=${encodeURIComponent(signed)}`;
   }
 
   return finalUrl;
 }
 
-/** "<account>-<contact>" saved by the SBOS tracking script, if any (browser only). */
-function savedSbosCid(): string | null {
+/** "<account>-<contact>.<signature>" saved by the SBOS tracking script, if any (browser only). */
+function savedSignedSbosCid(): string | null {
   if (typeof window === "undefined") return null;
   try {
     const cid = window.localStorage.getItem("sbos_cid");
-    return cid && /^\d+-\d+$/.test(cid) ? cid : null;
+    const [signedCid, sig] = (window.localStorage.getItem("sbos_sig") || "").split(":");
+    if (!cid || !/^\d+-\d+$/.test(cid) || signedCid !== cid || !/^[A-Za-z0-9_-]{22}$/.test(sig || "")) return null;
+    return `${cid}.${sig}`;
   } catch {
     return null;
   }
